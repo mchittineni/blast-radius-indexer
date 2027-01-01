@@ -4,8 +4,7 @@ updates:
   - package-ecosystem: npm
     directory: '/'
     schedule:
-      interval: quarterly
-      day: monday
+      interval: monthly
     open-pull-requests-limit: 5
     commit-message:
       prefix: 'chore'
@@ -17,6 +16,9 @@ updates:
         patterns: ['@actions/*']
       dev-tooling:
         dependency-type: development
+        patterns: ['*']
+      security:
+        applies-to: security-updates
         patterns: ['*']
     ignore:
       # `@types/node` must describe the *oldest* runtime we support, not the
@@ -34,8 +36,13 @@ updates:
   - package-ecosystem: github-actions
     directory: '/'
     schedule:
-      interval: yearly
-      day: monday
+      interval: semiannually
+    groups:
+      actions:
+        patterns: ['*']
+      security:
+        applies-to: security-updates
+        patterns: ['*']
     commit-message:
       prefix: 'chore'
     labels: ['dependencies', 'github-actions']
